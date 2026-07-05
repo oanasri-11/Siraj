@@ -1,20 +1,20 @@
-from pydantic import BaseMode, BaseModel, BaseModell, BaseModell,EmailStr,Field,ConfigDict
+from app.schemas.users import UserCreate, UserOut
+from pydantic import ConfigDict
 from typing import Optional
 
-class StudentBase(BaseModel):
-  full_name:str
-  current_level:Optional[str]=None
-  parent_id:Optional[int]=None
+class StudentCreate(UserCreate):
+    # From UI
+    age: Optional[int] = None
+    parent_name: Optional[str] = None
+    parent_phone: Optional[str] = None
+    teacher_id: Optional[int] = None  # اختر المعلم
 
-class StudentCreate(StudentBase):
-  password:str
-  confirm_password:str
-
-class StudentOut(StudentBase):
-  id:int
-  parent_id:Optional[int]=None
-  model_config = ConfigDict(from_attributes=True)
-
+class StudentOut(UserOut):
+    age: Optional[int] = None
+    parent_name: Optional[str] = None
+    parent_phone: Optional[str] = None
+    teacher_id: Optional[int] = None
+    model_config = ConfigDict(from_attributes=True)
   
 
   
