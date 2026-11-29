@@ -4,14 +4,4 @@
 !.env.example
 !**/.env.example
 
-# Private keys and certificates
-*.pem
-*.key
-*.p12
-*.pfx
-*.jks
 
-# Local databases
-*.db
-*.sqlite
-*.sqlite3
