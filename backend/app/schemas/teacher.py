@@ -1,5 +1,7 @@
 from app.schemas.users import UserCreate, UserOut
-from typing import Optional,ConfigDict
+from typing import Optional
+from pydantic import ConfigDict
+
 
 class TeacherCreate(UserCreate):
     # From UI

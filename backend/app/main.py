@@ -1,4 +1,6 @@
 from dotenv import load_dotenv
+
+from app.schemas import students, teacher
 load_dotenv()
 import os
 import sys
@@ -12,6 +14,8 @@ from app.database.database import get_db
 from app.database.database import SessionLocal
 from app.models.users import User
 from app.models.students import Student
+from app.models.teacher import Teacher
+from app.models.notifcations import Notification
 from app.models.attendance import Attendance
 from app.models.competitions_registrations import CompetitionRegistration
 from app.models.memorizations_records import MemorizationRecord
@@ -22,9 +26,29 @@ from fastapi import FastAPI, Request,HTTPException
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from starlette.middleware.cors import CORSMiddleware
+#rom app.routes import auth,students,teacher
+from app.routes import auth 
+from app.routes import students
+from app.routes import teacher
+
 
 Base.metadata.create_all(bind=engine)
 
 
 #Base.metadata.create_all(bind=engine)
 print("Database and tables created successfully!")
+app=FastAPI(title="SirajAPI")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins for development
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(auth.router)
+#app.include_router(autth1.router)
+app.include_router(students.router)
+app.include_router(teacher.router)
+@app.get('/')
+def root():
+    return {"message":"Welcome to Siraj API"}

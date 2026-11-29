@@ -1,12 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException,FastAPI, Query
-
+from sqlalchemy import String,Integer,DateTime
 from sqlalchemy.orm import Session
 from app.database.database import get_db
 from app.models.users import User
 from app.models.students import Student
-from app.crud import crud_students, crud_users
+from app.crud import crud_students
+from app.crud import crud_users
 
-from app.schemas.students import StudentCreate, StudentUpdate, StudentResponse
+from app.schemas.students import StudentCreate, StudentOut
 from sqlalchemy import or_,func,DateTime
 
 router=APIRouter(
@@ -16,21 +17,21 @@ router=APIRouter(
 
 
 
-@router.post("/",response_model=StudentResponse)
+@router.post("/",response_model=StudentOut)
 def create_student(student: StudentCreate, db: Session = Depends(get_db)):
     return crud_students.create_student(db=db, student=student)
-@router.get('/',response_model=list[StudentResponse])
+@router.get('/',response_model=list[StudentOut])
 def get_students(student:StudentCreate,db:Session =Depends(get_db)):
    return crud_students.get_students(db)
 @router.delete("/")
 def delete_allstudents(db:Session=Depends(get_db)):
     delete_allstudents(db)
     return {"Students deleted  !!!!!"}
-@router.put('/mofidy_my_profile')
-def modify_profile( db:Session,registration_date:DateTime,current_level:str,date_birth:DateTime):
- return modify_profile(db,registration_date,current_level,date_birth)
+#@#router.put('/modify_my_profile')
+#def modify_profile( db:Session,age:int,parent_name:str,parent_phone:str,response_model=StudentOut):
+ #r#eturn modify_profile(db,age,parent_name,parent_phone)
 
-@router.get("/{student_id}", response_model=StudentResponse)
+@router.get("/{student_id}", response_model=StudentOut)
 def get_student_endpoint(student_id: int, db: Session = Depends(get_db)):
   student = crud_students.get_student(db, student_id)
   if not student:
