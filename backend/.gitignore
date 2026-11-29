@@ -7,3 +7,5 @@ __pycache__/
 venv/
 .vscode/
 .idea/
+.env.example
+!.env.example

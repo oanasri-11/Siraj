@@ -1,11 +1,12 @@
-from pydantic_settings import BaseSettings
+from pathlib import Path
 
-import os
+from pydantic_settings import BaseSettings
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "REDACTED_DATABASE_URL")
+    DATABASE_URL: str
 
 settings = Settings()
